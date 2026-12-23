@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090909">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="DEADLINELESS">
+<title>DEADLINELESS — ЕГЭ тренажёр</title>
+<style>
+:root{color-scheme:dark;--bg:#090909;--panel:#141414;--panel2:#1d1d1d;--line:#303030;--muted:#929292;--text:#f4f4f4;--ok:#a5e3b2;--bad:#ffaaa3}
+*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding:env(safe-area-inset-top) 18px calc(28px + env(safe-area-inset-bottom));}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:620px;margin:0 auto}.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0 25px;border-bottom:1px solid var(--line)}
+.brand{font-size:17px;font-weight:800;letter-spacing:3px}.edition{font-size:10px;letter-spacing:1.5px;color:var(--muted)}
+main{padding:27px 0}.eyebrow{font-size:11px;color:var(--muted);letter-spacing:1.7px;text-transform:uppercase}
+h1{font-size:32px;line-height:1.08;letter-spacing:-1.3px;margin:9px 0 10px}p{color:#b4b4b4;line-height:1.5;margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:23px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px 12px}.stat b{display:block;font-size:21px;margin-bottom:4px}.stat span{font-size:10px;color:var(--muted);letter-spacing:.8px;text-transform:uppercase}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:26px 0 12px}.section-head strong{font-size:14px}.section-head small{color:var(--muted)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px;text-align:left;color:var(--text);min-height:102px;transition:.15s}
+.card:active,.choice:active,.primary:active{transform:scale(.98)}
+.card .num{font-size:10px;color:var(--muted);letter-spacing:1px}.card b{display:block;font-size:15px;margin-top:8px}.card small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
+.card.done{border-color:#5b8064}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:16px}
+.back{border:0;background:none;color:#b8b8b8;padding:0;margin-bottom:20px;font-size:13px}
+.progress{height:4px;background:#292929;border-radius:9px;overflow:hidden;margin:13px 0 22px}.progress span{display:block;height:100%;background:#eee;width:0;transition:width .2s}
+.question{font-size:22px;font-weight:700;letter-spacing:-.5px;margin:7px 0 6px}
+.formula{display:flex;align-items:center;justify-content:center;min-height:86px;background:#0d0d0d;border:1px solid var(--line);border-radius:13px;margin:18px 0;padding:14px;text-align:center;font-size:25px;font-weight:650;letter-spacing:.3px;flex-wrap:wrap;gap:7px}
+.slot{display:inline-flex;align-items:center;justify-content:center;min-width:42px;min-height:39px;padding:4px 9px;border:1px dashed #626262;border-radius:8px;color:#777;font-size:18px}
+.slot.filled{border-style:solid;border-color:#777;color:white}
+.hint{font-size:12px;color:var(--muted);margin:0 0 12px}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.choice{background:#202020;border:1px solid #393939;color:white;border-radius:11px;min-height:52px;padding:10px;font-size:18px;font-weight:600}
+.choice:disabled{opacity:.35}
+.actions{display:flex;gap:9px;margin-top:15px}.primary,.secondary{border-radius:11px;min-height:48px;padding:0 16px;font-weight:650;border:1px solid var(--line);flex:1}
+.primary{background:#f2f2f2;color:#090909;border-color:#f2f2f2}.primary:disabled{opacity:.35}.secondary{background:transparent;color:#eee}
+.feedback{margin-top:14px;border-radius:11px;padding:12px;font-size:13px;line-height:1.45;display:none}.feedback.show{display:block}.feedback.good{background:#142018;color:var(--ok);border:1px solid #294c34}.feedback.bad{background:#241514;color:var(--bad);border:1px solid #57302d}
+.note{font-size:11px;color:var(--muted);line-height:1.5;margin-top:18px}
+.list{display:grid;gap:8px}.formula-row{padding:12px 13px;border:1px solid var(--line);border-radius:11px;background:var(--panel);display:flex;justify-content:space-between;gap:12px;align-items:center}.formula-row b{font-size:13px}.formula-row span{font-size:13px;color:#c9c9c9;text-align:right}
+.footer{border-top:1px solid var(--line);padding-top:17px;color:#666;font-size:10px;letter-spacing:1.4px;text-align:center;margin-top:34px}
+.hidden{display:none!important}
+@media(min-width:520px){body{padding-left:28px;padding-right:28px}.cards{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand">DEADLINELESS</div><div class="edition">ЕГЭ · МАТЕМАТИКА</div></header>
+<main>
+<section id="home">
+<div class="eyebrow">ЛИЧНЫЙ ТРЕНАЖЁР</div>
+<h1>Меньше зубрёжки.<br>Больше понимания.</h1>
+<p>Стереометрия · задание №3 профильного ЕГЭ</p>
+<div class="stats">
+<div class="stat"><b id="statDone">0</b><span>решено</span></div>
+<div class="stat"><b id="statRate">—</b><span>точность</span></div>
+<div class="stat"><b id="statStreak">0</b><span>серия</span></div>
+</div>
+<div class="section-head"><strong>Выбери фигуру</strong><small>8 тем</small></div>
+<div class="cards" id="shapeCards"></div>
+<div class="section-head"><strong>Все формулы</strong><small>шпаргалка</small></div>
+<div class="list" id="formulaList"></div>
+<div class="note">Прогресс сохраняется на этом устройстве в браузере. Чтобы не потерять его, не очищай данные Safari для этого сайта.</div>
+</section>
+<section id="quiz" class="hidden">
+<button class="back" id="backBtn">← К списку фигур</button>
+<div class="eyebrow" id="quizEyebrow">ТРЕНАЖЁР · ФОРМУЛА</div>
+<div class="question" id="quizTitle"></div>
+<div class="progress"><span id="progressBar"></span></div>
+<p class="hint">Нажимай на фрагменты в правильном порядке.</p>
+<div class="formula" id="formulaSlots"></div>
+<div class="choices" id="choices"></div>
+<div class="actions">
+<button class="secondary" id="undoBtn">Отменить</button>
+<button class="primary" id="checkBtn" disabled>Проверить</button>
+</div>
+<div class="feedback" id="feedback"></div>
+<div class="actions hidden" id="nextWrap"><button class="primary" id="nextBtn">Следующая формула →</button></div>
+</section>
+</main>
+<footer class="footer">BUILD YOUR KNOWLEDGE · ONE FORMULA AT A TIME</footer>
+</div>
+<script>
+const topics=[
+{name:"Прямоугольный параллелепипед",short:"Параллелепипед",forms:[["Объём","V = abc",["a","b","c"]],["Площадь полной поверхности","S = 2(ab + bc + ac)",["2","(","ab","+","bc","+","ac",")"]],["Диагональ","d² = a² + b² + c²",["a²","+","b²","+","c²"]]]},
+{name:"Куб",short:"Куб",forms:[["Объём","V = a³",["a³"]],["Площадь поверхности","S = 6a²",["6","a²"]],["Диагональ","d = a√3",["a","√3"]]]},
+{name:"Прямая призма",short:"Прямая призма",forms:[["Объём","V = Sосн · h",["Sосн","·","h"]],["Боковая поверхность","Sбок = Pосн · h",["Pосн","·","h"]],["Полная поверхность","Sполн = Sбок + 2Sосн",["Sбок","+","2Sосн"]]]},
+{name:"Пирамида",short:"Пирамида",forms:[["Объём","V = ⅓Sосн · h",["⅓","Sосн","·","h"]]]},
+{name:"Цилиндр",short:"Цилиндр",forms:[["Объём","V = πr²h",["πr²","h"]],["Боковая поверхность","Sбок = 2πrh",["2","π","r","h"]],["Полная поверхность","Sполн = 2πr(h + r)",["2","π","r","(","h","+","r",")"]]]},
+{name:"Конус",short:"Конус",forms:[["Объём","V = ⅓πr²h",["⅓","πr²","h"]],["Боковая поверхность","Sбок = πrℓ",["π","r","ℓ"]],["Полная поверхность","Sполн = πr(ℓ + r)",["π","r","(","ℓ","+","r",")"]]]},
+{name:"Шар",short:"Шар",forms:[["Объём","V = ⁴⁄₃πr³",["⁴⁄₃","π","r³"]],["Площадь поверхности","S = 4πr²",["4","π","r²"]]]},
+{name:"Параллелепипед",short:"Параллелепипед",forms:[["Объём","V = Sосн · h",["Sосн","·","h"]]]}
+];
+const $=id=>document.getElementById(id);
+let currentTopic=0,currentForm=0,selected=[],answered=false,session=0;
+let stats=JSON.parse(localStorage.getItem("dl_stats")||'{"done":0,"correct":0,"streak":0,"topics":{}}');
+function save(){localStorage.setItem("dl_stats",JSON.stringify(stats));renderStats()}
+function renderStats(){
+ $("statDone").textContent=stats.done;
+ $("statRate").textContent=stats.done?Math.round(stats.correct/stats.done*100)+"%":"—";
+ $("statStreak").textContent=stats.streak;
+}
+function renderHome(){
+ $("shapeCards").innerHTML=topics.map((t,i)=>`<button class="card ${stats.topics[i]?'done':''}" data-topic="${i}"><span class="num">0${i+1} / 08</span><b>${t.short}</b><small>${t.forms.length} ${t.forms.length===1?'формула':'формулы'}</small></button>`).join("");
+ document.querySelectorAll("[data-topic]").forEach(b=>b.addEventListener("click",()=>startTopic(+b.dataset.topic)));
+ $("formulaList").innerHTML=topics.flatMap(t=>t.forms.map(f=>`<div class="formula-row"><b>${t.short} · ${f[0]}</b><span>${f[1]}</span></div>`)).join("");
+ renderStats();
+}
+function startTopic(i){currentTopic=i;currentForm=0;session=0;$("home").classList.add("hidden");$("quiz").classList.remove("hidden");renderQuestion()}
+function renderQuestion(){
+ const topic=topics[currentTopic],f=topic.forms[currentForm];selected=[];answered=false;
+ $("quizEyebrow").textContent=`ФИГУРА ${String(currentTopic+1).padStart(2,"0")} · ФОРМУЛА ${currentForm+1}/${topic.forms.length}`;
+ $("quizTitle").textContent=f[0];$("progressBar").style.width=(currentForm/topic.forms.length*100)+"%";
+ $("formulaSlots").innerHTML=`<span>${f[1].split(" = ")[0]} =</span> `+f[2].map((_,i)=>`<span class="slot" id="slot${i}">?</span>`).join("");
+ const pool=[...f[2]];
+ const distractors=["a","b","c","h","r","π","2","3","4","⅓","√3","ℓ","Sосн","Pосн","+","·","("," )"].filter(x=>!pool.includes(x));
+ while(pool.length<Math.min(8,f[2].length+3)&&distractors.length){pool.push(distractors.splice(Math.floor(Math.random()*distractors.length),1)[0])}
+ pool.sort(()=>Math.random()-.5);
+ $("choices").innerHTML=pool.map((x,i)=>`<button class="choice" data-value="${x.replaceAll('"','&quot;')}" data-id="${i}">${x}</button>`).join("");
+ document.querySelectorAll(".choice").forEach(b=>b.addEventListener("click",()=>choose(b)));
+ $("feedback").className="feedback";$("feedback").textContent="";$("nextWrap").classList.add("hidden");$("checkBtn").disabled=true;
+ $("undoBtn").disabled=false;$("undoBtn").style.opacity="1";
+}
+function choose(btn){
+ if(answered||btn.disabled)return;
+ const f=topics[currentTopic].forms[currentForm];selected.push(btn.dataset.value);btn.disabled=true;
+ const slot=$("slot"+(selected.length-1));if(slot){slot.textContent=btn.dataset.value;slot.classList.add("filled")}
+ $("checkBtn").disabled=selected.length!==f[2].length;
+}
+function undo(){
+ if(answered||!selected.length)return;selected.pop();
+ const slots=$("formulaSlots").querySelectorAll(".slot");slots.forEach((s,i)=>{s.textContent=selected[i]||"?";s.classList.toggle("filled",!!selected[i])});
+ const used=selected;document.querySelectorAll(".choice").forEach(b=>{b.disabled=used.filter(x=>x===b.dataset.value).length>0});
+ $("checkBtn").disabled=selected.length!==topics[currentTopic].forms[currentForm][2].length;
+}
+function check(){
+ if(answered)return;answered=true;const f=topics[currentTopic].forms[currentForm];
+ const ok=selected.join("|")===f[2].join("|");
+ stats.done++;if(ok){stats.correct++;stats.streak++}else stats.streak=0;
+ stats.topics[currentTopic]=(stats.topics[currentTopic]||0)+1;save();
+ $("feedback").className="feedback show "+(ok?"good":"bad");
+ $("feedback").textContent=ok?"Верно. Отличная работа.":"Пока не получилось. Правильная формула: "+f[1]+". Запомни порядок множителей.";
+ $("checkBtn").disabled=true;$("undoBtn").disabled=true;$("nextWrap").classList.remove("hidden");
+ $("nextBtn").textContent=currentForm===f.length-1?"К выбору фигур →":"Следующая формула →";
+ document.querySelectorAll(".choice").forEach(b=>b.disabled=true);
+}
+$("backBtn").addEventListener("click",()=>{$("quiz").classList.add("hidden");$("home").classList.remove("hidden");renderHome()});
+$("undoBtn").addEventListener("click",undo);$("checkBtn").addEventListener("click",check);
+$("nextBtn").addEventListener("click",()=>{if(currentForm<topics[currentTopic].forms.length-1){currentForm++;renderQuestion()}else{$("quiz").classList.add("hidden");$("home").classList.remove("hidden");renderHome()}});
+renderHome();
+</script>
+</body></html>
